@@ -42,13 +42,15 @@
       startPlayer();
     });*/
 
-    // PARALLAX
-    $('.home-info').tilt({
-      maxTilt: 20, // max tilt
-      scale: 1.3, // zoom scale
-      perspective: 700, // tilt agressiveness
-      speed: 3000, // enter/exit anim speed
-    });
+    // PARALLAX (desktop only, freezes on touch devices)
+    if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+      $('.home-info').tilt({
+        maxTilt: 20, // max tilt
+        scale: 1.3, // zoom scale
+        perspective: 700, // tilt agressiveness
+        speed: 3000, // enter/exit anim speed
+      });
+    }
 })(jQuery);
 
 /*// COPY DISCORD TO CLIPBOARD
