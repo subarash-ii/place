@@ -1,17 +1,12 @@
 #snow-container {
-	position: absolute;
+	position: fixed;
+	top: 0;
+	left: 0;
 	width: 100%;
-}
-
-@media (max-width: 700px) {
-	#snow-container {
-		height: 1000px;
-	}
-}
-@media (min-width: 700px) {
-	#snow-container {
-		height: 1000px;
-	}
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 50;
 }
 
 #snow-container>div:first-child, .snow {
