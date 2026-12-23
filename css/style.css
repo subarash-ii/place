@@ -138,12 +138,13 @@
     position: fixed;
     top: 0;
     right: 0;
-    bottom: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100lvh;
     z-index: 0;
     pointer-events: none;
+    transform: translateZ(0);
     background: radial-gradient(
       ellipse at center,
       rgba(12, 9, 6, 0.55) 0%,
@@ -152,13 +153,22 @@
     );
   }
 
+  /* Print grain: pre-baked alpha PNG tile (no blend mode or SVG filter,
+     so mobile browsers keep the fixed layer composited while scrolling). */
   .overlay::after {
     content: '';
     position: absolute;
     inset: 0;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-image: url('../images/grain.png');
+    background-size: 128px 128px;
+  }
+
+  /* Fixed full-height background layers use 100lvh so they do not resize
+     (and visibly jump) when mobile browser bars collapse on scroll. */
+  body.vegas-container > .vegas-slide {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
   }
 
   /*---------------------------------------
